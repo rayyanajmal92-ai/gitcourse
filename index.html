@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Random Orbit</title>
+  <style>
+    :root {
+      --ink: #18201a;
+      --cream: #f3eedf;
+      --orange: #ff6b35;
+      --lime: #b8d94b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow: hidden;
+      color: var(--ink);
+      background: var(--cream);
+      font-family: "Trebuchet MS", Arial, sans-serif;
+    }
+
+    .grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .12;
+      background-image: radial-gradient(#18201a 0.7px, transparent 0.7px);
+      background-size: 5px 5px;
+    }
+
+    header {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 74px;
+      padding: 0 4vw;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .brand {
+      font-size: clamp(18px, 2vw, 26px);
+      font-weight: 900;
+      letter-spacing: -1px;
+    }
+
+    .brand span { color: var(--orange); }
+
+    nav { display: flex; gap: 24px; }
+    nav a {
+      color: inherit;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    main {
+      position: relative;
+      height: calc(100vh - 74px);
+      display: grid;
+      place-items: center;
+    }
+
+    .orbit {
+      position: relative;
+      width: min(72vw, 760px);
+      aspect-ratio: 1.7;
+      border: 2px solid var(--ink);
+      border-radius: 50%;
+      transform: rotate(-8deg);
+    }
+
+    .copy {
+      position: absolute;
+      z-index: 3;
+      left: 50%;
+      top: 50%;
+      width: 100%;
+      transform: translate(-50%, -52%);
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Georgia, serif;
+      font-size: clamp(58px, 10vw, 145px);
+      line-height: .78;
+      letter-spacing: -9px;
+      font-weight: 900;
+    }
+
+    h1 em {
+      display: block;
+      color: var(--orange);
+      font-weight: 400;
+      transform: translateX(5%);
+    }
+
+    .pill {
+      position: absolute;
+      z-index: 5;
+      display: grid;
+      place-items: center;
+      width: 112px;
+      height: 112px;
+      border: 2px solid var(--ink);
+      border-radius: 50%;
+      background: var(--lime);
+      font-weight: 900;
+      text-align: center;
+      text-transform: uppercase;
+      font-size: 13px;
+      line-height: 1.1;
+      cursor: pointer;
+      transition: transform .25s ease, background .25s ease;
+    }
+
+    .pill:hover { transform: rotate(12deg) scale(1.08); background: #d5ed6d; }
+    .pill.one { left: -5%; top: 8%; }
+    .pill.two { right: -6%; bottom: 8%; background: var(--orange); color: white; }
+
+    .spark {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      background: var(--ink);
+      clip-path: polygon(50% 0, 61% 38%, 100% 50%, 61% 62%, 50% 100%, 39% 62%, 0 50%, 39% 38%);
+    }
+
+    .s1 { left: 14%; bottom: 17%; }
+    .s2 { right: 20%; top: 10%; width: 28px; height: 28px; background: var(--orange); }
+
+    .footer-note {
+      position: absolute;
+      bottom: 20px;
+      left: 4vw;
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    @media (max-width: 650px) {
+      nav a:not(:last-child) { display: none; }
+      .orbit { width: 88vw; }
+      h1 { letter-spacing: -5px; }
+      .pill { width: 82px; height: 82px; font-size: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="grain"></div>
+  <header>
+    <div class="brand">RANDOM<span>•</span>THING</div>
+    <nav>
+      <a href="#">Archive</a>
+      <a href="#">About</a>
+      <a href="#">Menu</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="orbit">
+      <div class="copy">
+        <h1>Make <em>Something.</em></h1>
+      </div>
+      <button class="pill one" id="randomBtn">Surprise<br>me</button>
+      <button class="pill two" id="spinBtn">Keep<br>going</button>
+      <i class="spark s1"></i>
+      <i class="spark s2"></i>
+    </div>
+    <div class="footer-note">Issue 001 — Today & beyond</div>
+  </main>
+
+  <script>
+    const colors = ['#ff6b35', '#b8d94b', '#6ea8fe', '#efb3ff', '#ffd166'];
+    const phrases = ['Make Something.', 'Stay Curious.', 'Choose Chaos.', 'Keep Wondering.', 'Begin Anyway.'];
+    const orbit = document.querySelector('.orbit');
+    const heading = document.querySelector('h1');
+
+    document.getElementById('randomBtn').addEventListener('click', () => {
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      document.documentElement.style.setProperty('--orange', color);
+      const phrase = phrases[Math.floor(Math.random() * phrases.length)].split(' ');
+      heading.innerHTML = `${phrase[0]} <em>${phrase.slice(1).join(' ')}</em>`;
+      orbit.style.transform = `rotate(${-12 + Math.random() * 24}deg)`;
+    });
+
+    document.getElementById('spinBtn').addEventListener('click', () => {
+      document.querySelectorAll('.pill').forEach((pill, i) => {
+        pill.style.transform = `rotate(${i ? 180 : -180}deg) scale(1.12)`;
+        setTimeout(() => pill.style.transform = '', 600);
+      });
+    });
+  </script>
+</body>
+</html>
